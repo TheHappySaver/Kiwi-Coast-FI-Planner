@@ -364,8 +364,8 @@ export default function App() {
             <h2 className="text-[14px] font-bold text-secondary mb-4 uppercase tracking-wide border-t border-gray-100 pt-4">Income Sources</h2>
             <InputField label="Weekly Income" value={inputs.blogIncomeWeek} onChange={(v: number) => setInputs({ ...inputs, blogIncomeWeek: v })} prefix="$" />
             <div className="grid grid-cols-2 gap-3">
-              <InputField label="Decline p.a." value={inputs.blogDeclineRate * 100} onChange={(v: number) => setInputs({ ...inputs, blogDeclineRate: v / 100 })} suffix="%" />
-              <InputField label="Duration (Yrs)" value={inputs.blogIncomeDurationYears} onChange={(v: number) => setInputs({ ...inputs, blogIncomeDurationYears: v })} />
+              <InputField label="Decline p.a." value={inputs.blogDeclineRate ? inputs.blogDeclineRate * 100 : ""} onChange={(v: number) => setInputs({ ...inputs, blogDeclineRate: v / 100 })} suffix="%" />
+              <InputField label="Duration (Yrs)" value={inputs.blogIncomeDurationYears || ""} onChange={(v: number) => setInputs({ ...inputs, blogIncomeDurationYears: v })} />
             </div>
 
             <div className="grid grid-cols-2 gap-3 border-t border-gray-50 pt-4">
